@@ -25,9 +25,9 @@ Ez a GitHub Wiki tartalmazza a LexHub szoftver teljes dokumentációját, külö
 
 A **LexHub** egy webalapú szoftverplatform, amely lehetővé teszi:
 
-- jogkereső felhasználók (seekers) és jogi szolgáltatók (providers) regisztrációját
-- AI által generált jogi személy típusának megállapítását
-- ügyvédkereső szűrős rendszer használatát
+- jogi segítséget kereső felhasználók (seekers) és jogi szolgáltatást nyújtók (providers) regisztrációját
+- MI alapú jogeset határozó
+- hely (és szakterület) alapú ügyvédkeresés
 - valós idejű kommunikációt Socket.IO segítségével
 
 Frontend: React + TailwindCSS + CSS 
@@ -39,15 +39,15 @@ Backend: NestJS + TypeORM + MySQL
 
 ### AI Chat használata
 
-1. Bejelentkezés után navigálj az **AI Chat** menüre  
-2. Írj be egy jogi kérdést vagy helyzetet  
-3. Az AI jogi javaslatot ad a megadott input alapján  
+1. Bejelentkezés után navigálj az **LexSearch** menüre  
+2. Írj be egy jogi kérdést vagy leírást az esetrőé 
+3. A MI meghatározza milyen szakterületű ügyvédre van szükség 
 
 ### Lex Search – Ügyvédkeresés
 
-1. Bejelentkezett seeker szerepkörösként lépj a **Lex Search** oldalra  
-2. Válassz szakterületet és megye/város/pozíciót  
-3. Válassz ügyvédet, majd nyisd meg a chat ablakot  
+1. A szakterület beazonosítás után lehet a kereső felületre lépni 
+2. Választhatsz a keresési szűrők közül: Közelben / Megye / Város alapján
+3. Válassz ügyvédet, majd kezdeményezz vele beszélgetést
 
 ### Valós idejű chat
 
@@ -111,7 +111,7 @@ http://localhost:3001/apidoc
 
 ### Szerepkörök és jogosultságok
 
-- `seeker`: kereső, jogi tanácsot igénylő  
+- `seeker`: kereső, jogi képviseletet igénylő  
   - AI Chat, ügyvéd keresés, chatelés, profil  
 - `provider`: ügyvéd, aki szolgáltatást nyújt  
   - Saját profil, chatek, szakterületek kezelése  
@@ -122,8 +122,9 @@ http://localhost:3001/apidoc
 
 - A chat `Socket.IO`-n alapú, valós idejű kapcsolat  
 - Üzenetek egy beszélgetéshez tartoznak (conversationId)  
-- Minden chat ún. kapcsolat kezdés után jön létre  
-- Üzenetek mentése WebSocket eseményen keresztül történik, REST API-t nem használt  
+- Minden chat "kapcsolat kezdés" után jön létre  
+- Üzenetek mentése WebSocket eseményen keresztül történik, REST API-t nem használ
+- REST API-t kizárólag a kapcsolatok betöltéséhez és korábbi üzenetek betöltéséhez használunk  
 
 ---
 
