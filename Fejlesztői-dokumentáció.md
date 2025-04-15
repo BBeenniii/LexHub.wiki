@@ -1,131 +1,142 @@
-# LexHub Wiki
+# LexHub – Fejlesztői dokumentáció
 
-Ez a GitHub Wiki tartalmazza a LexHub szoftver teljes dokumentációját, külön szekciókra bontva: felhasználóknak és fejlesztőknek.
+Ez a dokumentáció a LexHub fejlesztői részleteit tartalmazza: rendszerindítás, fájlstruktúra, API dokumentáció, környezeti változók és használt technológiák.
 
----
+## Tartalomjegyzék
 
-## 🔍 Tartalomjegyzék
-
-- [Projektáttekintés](#projektáttekintés)
-- [Felhasználói dokumentáció](#felhasználói-dokumentáció)
-  - [AI Chat használata](#ai-chat-használata)
-  - [Lex Search – Ügyvédkeresés](#lex-search--ügyvédkeresés)
-  - [Valós idejű chat](#valós-idejű-chat)
-  - [Profil szerkesztés](#profil-szerkesztés)
-- [Fejlesztői dokumentáció](#fejlesztői-dokumentáció)
-  - [Telepítés és futtatás](#telepítés-és-futtatás)
-  - [Projektfelépítés](#projektfelépítés)
-  - [API dokumentáció (Swagger)](#api-dokumentáció-swagger)
-  - [Szerepkörök és jogosultságok](#szerepkörök-és-jogosultságok)
-  - [Chatrendszer működése](#chatrendszer-működése)
+- [Telepítés és futtatás](#-telepítés-és-futtatás)
+- [.env fájl és API kulcsok](#-env-fájl-tartalma)
+- [Projektstruktúra](#-projektstruktúra)
+- [API dokumentáció (Swagger)](#-api-dokumentáció-swagger)
+- [Használt technológiák](#-használt-technológiák-és-csomagok)
+- [Egyéb fejlesztői információk](#-egyéb-hasznos-tudnivalók)
+- [Linkek és források](#-linkek-és-források)
+- [További dokumentációk](#-további-dokumentációk)
 
 ---
 
-## 🚀 Projektáttekintés
-
-A **LexHub** egy webalapú szoftverplatform, amely lehetővé teszi:
-
-- jogi segítséget kereső felhasználók (seekers) és jogi szolgáltatást nyújtók (providers) regisztrációját
-- MI alapú jogeset határozó
-- hely (és szakterület) alapú ügyvédkeresés
-- valós idejű kommunikációt Socket.IO segítségével
-
-Frontend: React + TailwindCSS + CSS 
-Backend: NestJS + TypeORM + MySQL
-
----
-
-## 🔐 Felhasználói dokumentáció
-
-### AI Chat használata
-
-1. Bejelentkezés után navigálj az **LexSearch** menüre  
-2. Írj be egy jogi kérdést vagy leírást az esetrőé 
-3. A MI meghatározza milyen szakterületű ügyvédre van szükség 
-
-### Lex Search – Ügyvédkeresés
-
-1. A szakterület beazonosítás után lehet a kereső felületre lépni 
-2. Választhatsz a keresési szűrők közül: Közelben / Megye / Város alapján
-3. Válassz ügyvédet, majd kezdeményezz vele beszélgetést
-
-### Valós idejű chat
-
-- Ügyvéddel indított kapcsolatnál automatikus beszélgetés jön létre  
-- Az üzenetek valós időben frissülnek WebSocket segítségével  
-- A **Chatek** oldalon listázhatóak a meglévő kapcsolatok  
-
-### Profil szerkesztés
-
-- A felhasználó saját adatait módosíthatja a **Profil** menüpontban  
-- Ügyvédek a szakterületeiket is szerkeszthetik  
-
----
-
-## 👨‍💻 Fejlesztői dokumentáció
-
-### Telepítés és futtatás
+## 🚀 Telepítés és futtatás
 
 1. Klónozd a repót:
 ```bash
 git clone https://github.com/BBeenniii/LexHub.git
 ```
-2. Frontend:
+
+2. Frontend indítása:
 ```bash
-cd Frontend
+cd frontend
 npm install
 npm run dev
 ```
-3. Backend:
+
+3. Backend indítása:
 ```bash
-cd Backend
+cd backend
 npm install
-npm run start:debug
 ```
-4. Kötelező `.env` beállítások:
-- `OPENAI_API_KEY`
-- `OPENCAGE_API_KEY`
+
+### 🔑 .env fájl tartalma
+
+```env
+OPENAI_API_KEY=YOUR_OPENAI_KEY
+OPENCAGE_API_KEY=YOUR_OPENCAGE_KEY
+```
+
+🔗 API kulcs igénylés:
+- [OpenAI](https://platform.openai.com/account/api-keys)
+- [OpenCage](https://opencagedata.com/api)
+
+```bash
+npm run start:dev
+```
 
 ---
 
-### Projektfelépítés
+## 📁 Projektstruktúra
 
-- `Frontend/` – React alapú felhasználói felület (Vite + Tailwind + CSS)  
-- `Backend/` – NestJS REST + WebSocket API  
-- Moduláris szerkezet: auth, lawyer-search, messages, aichat stb.
+```
+LexHub/
+├── backend/              # NestJS + TypeORM backend 
+│   ├── src/
+│   │   ├── aichat/       # Jogeset azonosítás OpenAI apival
+│   │   ├── auth/         # Autentikáció (seeker + provider)
+│   │   ├── chat/         # WebSocket műveletek
+│   │   ├── lawyer-search/      # Ügyvédkeresés szűrőkkel
+│   │   ├── location-validator/ # Város / megye validáció OpenCage alapján
+│   │   └── messages/     # Beszélgetések és üzenetek kezelése
+│   └── .env              # API kulcsok
+├── frontend/             # React + Tailwind frontend
+│   ├── src/
+│   │   ├── components/   # UI komponensek
+│   │   ├── context/      # SocketContext + auth utils
+│   │   ├── style/        # CSS + Tailwind
+│   │   ├── types/        # Interfacek
+│   │   └── utils/        # Token kezelés, login utils
+```
 
 ---
 
-### API dokumentáció (Swagger)
+## 📚 API dokumentáció (Swagger)
 
-Az API Swagger alapú dokumentációja elérhető:
+A backend elindítása után a Swagger dokumentáció itt érhető el:
+
 ```
 http://localhost:3001/apidoc
 ```
 
-- Támogatja a POST/GET/PUT végpontokat  
-- Minden DTO `@ApiProperty()`-val dokumentálva  
-- Bearer token hitelesítés beépítve  
+- Az összes REST endpoint dokumentálva van
+- DTO-k `@ApiProperty`-val ellátva
+- WebSocket eseményeket is tartalmazzák (dummy)
 
 ---
 
-### Szerepkörök és jogosultságok
+## 📦 Használt technológiák és csomagok
 
-- `seeker`: kereső, jogi képviseletet igénylő  
-  - AI Chat, ügyvéd keresés, chatelés, profil  
-- `provider`: ügyvéd, aki szolgáltatást nyújt  
-  - Saját profil, chatek, szakterületek kezelése  
-
----
-
-### Chatrendszer működése
-
-- A chat `Socket.IO`-n alapú, valós idejű kapcsolat  
-- Üzenetek egy beszélgetéshez tartoznak (conversationId)  
-- Minden chat "kapcsolat kezdés" után jön létre  
-- Üzenetek mentése WebSocket eseményen keresztül történik, REST API-t nem használ
-- REST API-t kizárólag a kapcsolatok betöltéséhez és korábbi üzenetek betöltéséhez használunk  
+| Csomag neve        | Funkció |
+|--------------------|---------|
+| NestJS             | Backend keretrendszer |
+| TypeORM            | ORM – adatbázis-kezelés |
+| MySQL2             | MySQL adatbázis driver |
+| bcrypt             | Jelszóhashelés |
+| axios              | Külső API-hívások (OpenCage) |
+| openai             | AI-integráció |
+| socket.io          | WebSocket-alapú chat |
+| class-validator    | DTO-validáció |
+| @nestjs/swagger    | Swagger dokumentáció generálás |
 
 ---
 
+## 🖼️ Használt technológiák (badge-ek)
 
+- ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+- ![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)
+- ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+- ![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socket.io&logoColor=white)
+- ![MySQL](https://img.shields.io/badge/MySQL-00758F?style=for-the-badge&logo=mysql&logoColor=white)
+- ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+
+---
+
+## 📋 Egyéb hasznos tudnivalók
+
+- A `ValidationPipe` konfigurálva van: `whitelist`, `transform`, `forbidNonWhitelisted`
+- A backend `synchronize: true`, de opcionálisan migráció bevezethető
+
+---
+
+## 🧭 Linkek és források
+
+- [NestJS dokumentáció](https://docs.nestjs.com)
+- [TypeORM dokumentáció](https://typeorm.io)
+- [Swagger (OpenAPI)](https://swagger.io/specification/)
+- [OpenAI API](https://platform.openai.com/docs)
+- [OpenCage API](https://opencagedata.com/api)
+- [Socket.IO dokumentáció](https://socket.io/docs/v4/)
+- [bcrypt dokumentáció (npm)](https://www.npmjs.com/package/bcrypt)
+- [axios dokumentáció](https://axios-http.com/docs/intro)
+- [class-validator dokumentáció](https://github.com/typestack/class-validator#validation-decorators)
+
+
+## 🔗 További dokumentációk
+
+- [👥 Végfelhasználói dokumentáció](https://github.com/BBeenniii/LexHub/wiki/Végfelhasználói-dokumentáció)
