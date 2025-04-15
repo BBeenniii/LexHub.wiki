@@ -6,6 +6,23 @@ Lássuk hogyan működik platform:
 
 ---
 
+## 📖 Tartalomjegyzék
+
+- [Mi az a LexHub?](#️-mi-az-a-lexhub)
+- [Regisztráció és bejelentkezés](#-regisztráció-és-bejelentkezés)
+- [Ügyvéd keresés (Lex Search)](#-ügyvéd-keresés-lex-search)
+- [Valós idejű chat (ügyfél)](#-valós-idejű-chat)
+- [Profil szerkesztése (ügyfél)](#-profil-szerkesztése)
+- [Ügyfél kapcsolat (ügyvéd)](#-ügyfél-kapcsolat)
+- [Valós idejű chat (ügyvéd)](#-valós-idejű-chat-1)
+- [Profil szerkesztése (ügyvéd)](#-profil-szerkesztése-1)
+- [Minimális rendszerkövetelmények](#%EF%B8%8F-minimális-rendszerkövetelmények)
+- [Mobilos használat](#-mobilos-használat)
+- [Hasznos tudnivalók](#-hasznos-tudnivalók)
+- [További dokumentációk](#-további-dokumentációk)
+
+---
+
 ## 🗂️ Mi az a LexHub?
 
 A LexHub egy online ügyvéd kereső, kapcsolattartó platform, amely:
@@ -126,4 +143,13 @@ kielégító a szakterület beazonosítása, válassz inkább saját belátásod
 
 ---
 
-## 🙏 Köszönjük, hogy a LexHubot használod!
+## 📘 További dokumentációk
+
+- [🧑‍💻 Fejlesztői dokumentáció (GitHub Wiki)](https://github.com/BBeenniii/LexHub/wiki/Fejlesztői-dokumentáció)
+
+---
+
+## 🙏 Köszönjük, hogy a LexHubot használod,
+## A LexHub fejlesztői csapata!
+### _Holló Benjámin_
+### _Macskási Levente_
