@@ -74,7 +74,7 @@ szakterületű jogi képviselőre van szükség, keress ezzel a területtel.
 
 
 ## 🔍 Ügyfél kapcsolat
-###Ez leírás a **bejelentkezett ügyvéd/jogi szolgáltató** felhasználókra vonatkozik.
+### Ez leírás a **bejelentkezett ügyvéd/jogi szolgáltató** felhasználókra vonatkozik.
 
 ## 💬 Valós idejű chat
 
