@@ -63,7 +63,8 @@ LexHub/
 │   │   ├── chat/         # WebSocket műveletek
 │   │   ├── lawyer-search/      # Ügyvédkeresés szűrőkkel
 │   │   ├── location-validator/ # Város / megye validáció OpenCage alapján
-│   │   └── messages/     # Beszélgetések és üzenetek kezelése
+│   │   ├── messages/     # Beszélgetések és üzenetek kezelése
+│   │   └── seeder/       # manuális seeder seeker és provider táblákhoz
 │   └── .env              # API kulcsok
 ├── frontend/             # React + Tailwind frontend
 │   ├── src/
